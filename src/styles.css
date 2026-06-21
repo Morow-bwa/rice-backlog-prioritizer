@@ -399,6 +399,21 @@ tr.top-priority {
   line-height: 1.4;
 }
 
+.score-bar {
+  height: 7px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8edf2;
+}
+
+.score-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #1f6b5d;
+}
+
 .top-card b {
   color: #18212f;
 }

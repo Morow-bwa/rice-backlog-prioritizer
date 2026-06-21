@@ -310,6 +310,8 @@ export function BacklogTable({
 }
 
 export function Insights({ topThree }: { topThree: BacklogItem[] }) {
+  const maxScore = Math.max(...topThree.map(calculateRice), 1);
+
   return (
     <section className="insights-grid">
       <article className="panel">
@@ -334,16 +336,24 @@ export function Insights({ topThree }: { topThree: BacklogItem[] }) {
           </div>
         </div>
         <ol className="top-list">
-          {topThree.map((item, index) => (
-            <li className="top-card" key={item.id}>
-              <span>#{index + 1}</span>
-              <div>
-                <strong>{item.title}</strong>
-                <p>{item.decisionNote || item.description}</p>
-              </div>
-              <b>{formatScore(calculateRice(item))}</b>
-            </li>
-          ))}
+          {topThree.map((item, index) => {
+            const score = calculateRice(item);
+            const barWidth = `${Math.max((score / maxScore) * 100, 8)}%`;
+
+            return (
+              <li className="top-card" key={item.id}>
+                <span>#{index + 1}</span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.decisionNote || item.description}</p>
+                  <div className="score-bar" aria-hidden="true">
+                    <i style={{ width: barWidth }} />
+                  </div>
+                </div>
+                <b>{formatScore(score)}</b>
+              </li>
+            );
+          })}
         </ol>
       </article>
     </section>
