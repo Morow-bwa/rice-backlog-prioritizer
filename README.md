@@ -1,6 +1,6 @@
 # RICE Backlog Prioritizer
 
-Простой frontend-only инструмент для Product Manager, который помогает сравнивать продуктовые идеи по RICE: Reach, Impact, Confidence и Effort.
+Простой frontend-only инструмент для Product Manager. Он помогает сравнивать продуктовые идеи по RICE: Reach, Impact, Confidence и Effort.
 
 ## Зачем нужен проект
 
@@ -35,7 +35,6 @@ Confidence вводится в процентах. Например, 80% счи�
 - Vite
 - CSS
 - LocalStorage
-- Playwright для e2e-тестов
 
 ## Как запустить локально
 
@@ -56,12 +55,6 @@ Production build:
 
 ```bash
 npm run build
-```
-
-E2E-тесты:
-
-```bash
-npm run test:e2e
 ```
 
 Security audit зависимостей:
